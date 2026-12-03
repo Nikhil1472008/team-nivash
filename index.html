@@ -3,27 +3,66 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Coming soon</title>
-  <style>
-    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
-           font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f6f4ef; color: #1d1d1b; text-align: center; padding: 24px; box-sizing: border-box; }
-    h1 { font-size: 2rem; margin: 0 0 12px; }
-    p { margin: 4px 0; color: #55524a; }
-    footer { position: fixed; bottom: 12px; font-size: 0.85rem; color: #8a867c; }
-  </style>
+  <title>collage management</title>
+  <link rel="stylesheet" href="style.css?v=1">
 </head>
 <body>
-  <h1 id="title">Coming soon</h1>
-  <p>This app is being built spec-first.</p>
-  <p>Read the plan in SPEC.md on GitHub.</p>
-  <footer id="version">Not started</footer>
-  <script>
-    // Shows the repo name from the web address, so nobody needs to edit this file.
-    var name = (location.pathname.split('/').filter(Boolean)[0] || '').replace(/[-_]+/g, ' ');
-    if (name) {
-      document.getElementById('title').textContent = 'Coming soon: ' + name;
-      document.title = 'Coming soon: ' + name;
-    }
-  </script>
+  <div class="app">
+    <header class="app-header">
+      <h1>collage management</h1>
+      <p class="subtitle">Attendance, assignments, and career skills in one place</p>
+    </header>
+
+    <section class="summary-grid" aria-label="Quick summary">
+      <div class="summary-card">
+        <span class="summary-label">Overall Attendance</span>
+        <strong id="summary-attendance" class="summary-value">0%</strong>
+      </div>
+      <div class="summary-card">
+        <span class="summary-label">Pending Tasks</span>
+        <strong id="summary-assignments" class="summary-value">0</strong>
+      </div>
+      <div class="summary-card">
+        <span class="summary-label">Career Skills</span>
+        <strong id="summary-skills" class="summary-value">0</strong>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Sections">
+      <button type="button" class="tab-btn is-active" data-tab="attendance">Attendance Tracker</button>
+      <button type="button" class="tab-btn" data-tab="assignments">Assignment Tracker</button>
+      <button type="button" class="tab-btn" data-tab="skills">Career Skill Tracker</button>
+    </nav>
+
+    <main>
+      <section id="panel-attendance" class="panel is-active">
+        <div class="panel-head">
+          <h2>Attendance Tracker</h2>
+          <p class="panel-note">75% minimum attendance needed per subject</p>
+        </div>
+        <div id="attendance-list" class="card-list"></div>
+      </section>
+
+      <section id="panel-assignments" class="panel" hidden>
+        <div class="panel-head">
+          <h2>Assignment Tracker</h2>
+          <p class="panel-note">Pending and completed tasks with due dates</p>
+        </div>
+        <div id="assignment-list" class="card-list"></div>
+      </section>
+
+      <section id="panel-skills" class="panel" hidden>
+        <div class="panel-head">
+          <h2>Career Skill Tracker</h2>
+          <p class="panel-note">Selected skills, learning goals, and progress</p>
+        </div>
+        <div id="skill-list" class="card-list"></div>
+      </section>
+    </main>
+
+    <footer id="version">Part 1</footer>
+  </div>
+
+  <script src="app.js?v=1"></script>
 </body>
 </html>
