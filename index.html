@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>collage management</title>
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <div class="app">
@@ -38,8 +38,28 @@
       <section id="panel-attendance" class="panel is-active">
         <div class="panel-head">
           <h2>Attendance Tracker</h2>
-          <p class="panel-note">75% minimum attendance needed per subject</p>
+          <p class="panel-note">Overall attendance: <strong id="attendance-overall">0%</strong> (75% minimum needed)</p>
         </div>
+
+        <form id="attendance-form" class="entry-form" novalidate>
+          <div class="field">
+            <label for="att-subject">Subject</label>
+            <input id="att-subject" name="subject" type="text" placeholder="e.g. C Programming">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="att-total">Total classes</label>
+              <input id="att-total" name="total" type="text" inputmode="numeric" placeholder="e.g. 20">
+            </div>
+            <div class="field">
+              <label for="att-attended">Classes attended</label>
+              <input id="att-attended" name="attended" type="text" inputmode="numeric" placeholder="e.g. 14">
+            </div>
+          </div>
+          <p id="attendance-msg" class="form-msg" aria-live="polite" hidden></p>
+          <button type="submit" class="btn-primary">Save</button>
+        </form>
+
         <div id="attendance-list" class="card-list"></div>
       </section>
 
@@ -60,9 +80,9 @@
       </section>
     </main>
 
-    <footer id="version">Part 1</footer>
+    <footer id="version">Part 2</footer>
   </div>
 
-  <script src="app.js?v=1"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
